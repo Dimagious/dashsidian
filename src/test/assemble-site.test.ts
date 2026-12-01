@@ -13,13 +13,28 @@ interface Manifest {
     minAppVersion: string;
 }
 
+interface Plugin {
+    id: string;
+    name: string;
+    url: string;
+    tagline: string;
+    color: { light: string; dark: string };
+    mark: string;
+}
+
 interface AssembleModule {
-    assemble: (root: string) => string;
-    assemblePage: (html: string, shell: string | null, pagePath: string, manifest: Manifest) => string;
+    assemble: (root: string, plugins: Plugin[]) => string;
+    assemblePage: (html: string, shell: string | null, pagePath: string, manifest: Manifest, blocks?: { sidebar: string; row: string }) => string;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { assemble, assemblePage } = require("../../scripts/assemble-site.cjs") as AssembleModule;
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const { renderBlocks } = require("../../scripts/plugins-block.cjs") as { renderBlocks: (plugins: Plugin[]) => { sidebar: string; row: string } };
+
+const plugins: Plugin[] = [
+    { id: "a", name: "Alpha", url: "https://example.github.io/a/", tagline: "First", color: { light: "#112233", dark: "#aabbcc" }, mark: '<rect width="32" height="32"/>' },
+];
 
 const manifest: Manifest = { version: "9.8.7", minAppVersion: "1.13.0" };
 const shell = `<nav><a href="{{root}}" class="{{active:guides/x/}}">{{tab}}</a></nav>
@@ -64,17 +79,21 @@ describe("assemble-site — assemble", () => {
     it("fills every page, drops the shell source and copies the screenshots", () => {
         root = fs.mkdtempSync(path.join(os.tmpdir(), "dashy-assemble-"));
         write("manifest.json", JSON.stringify(manifest));
-        write("site/index.html", "<p>{{version}}, Obsidian {{minAppVersion}}</p>");
-        write("site/_shell.html", shell);
+        write("site/index.html", "<p>{{version}}, Obsidian {{minAppVersion}}</p>{{more:row}}");
+        write("site/_shell.html", `${shell}{{more:sidebar}}`);
         write("site/guides/x/index.html", guide);
         write("site/assets/site.js", "/* js */");
         write("docs/screens/habits-light.png", "png");
         write("docs/screens/firstrun/1-picker.png", "png");
 
-        const out = assemble(root);
+        const out = assemble(root, plugins);
         const read = (rel: string) => fs.readFileSync(path.join(out, rel), "utf8");
 
-        expect(read("index.html")).toBe("<p>9.8.7, Obsidian 1.13.0</p>");
+        const blocks = renderBlocks(plugins);
+        expect(read("index.html")).toBe(`<p>9.8.7, Obsidian 1.13.0</p>${blocks.row}`);
+        expect(read("index.html")).toContain("<b>Alpha</b>");
+        expect(read("guides/x/index.html")).toContain(blocks.sidebar);
+        expect(read("guides/x/index.html")).not.toContain("{{more:");
         expect(read("guides/x/index.html")).toContain('<a href="../../" class="active">X</a>');
         expect(read("guides/x/index.html")).toContain("<p>Dashy 9.8.7</p>");
         expect(fs.existsSync(path.join(out, "_shell.html"))).toBe(false);

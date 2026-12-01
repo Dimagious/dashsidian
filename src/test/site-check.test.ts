@@ -344,6 +344,14 @@ describe("site-check — runChecks, mutated fixtures each fail on exactly one ru
         ]);
     });
 
+    it("a placeholder left in the page body is the only reported issue; version placeholders stay allowed", () => {
+        expect(runChecks(cleanPage, okOpts())).toEqual([]);
+        const html = cleanPage.replace("<section", "{{more:row}}<section");
+        expect(runChecks(html, okOpts())).toEqual([
+            'unfilled shell placeholder "{{more:row}}": the shell fills these only in its own parts, not in the page body',
+        ]);
+    });
+
     it("a dead anchor is the only reported issue", () => {
         const html = cleanPage.replace('href="#today"', 'href="#gone"');
         expect(runChecks(html, okOpts())).toEqual(['dead anchor: href="#gone" has no id="gone" on the page']);
