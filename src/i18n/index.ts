@@ -12,12 +12,13 @@ import { ru } from "./ru";
 import { de } from "./de";
 import { fr } from "./fr";
 import { es } from "./es";
+import { zh } from "./zh";
 import { interpolate, resolveLocale, pluralCategory } from "./translate";
 
 export type { MessageKey } from "./en";
 
 /** Add a language here and it becomes selectable. Nothing else to touch. */
-export const CATALOGS: Record<string, Catalog> = { en, ru, de, fr, es };
+export const CATALOGS: Record<string, Catalog> = { en, ru, de, fr, es, zh };
 
 export const FALLBACK_LOCALE = "en";
 
