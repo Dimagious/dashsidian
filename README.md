@@ -112,7 +112,7 @@ your Daily notes or Periodic Notes settings. A block can also name a format with
 <details>
 <summary>Which languages does it speak?</summary>
 
-English, Russian, German, French and Spanish, following Obsidian or picked in the settings.
+English, Russian, German, French, Spanish and Simplified Chinese, following Obsidian or picked in the settings.
 
 </details>
 

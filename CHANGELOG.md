@@ -11,6 +11,10 @@ export.
 
 ## [Unreleased]
 
+### Added
+
+- **Simplified Chinese.** Dashy's interface is now translated into Simplified Chinese, all 382 messages, and turns on by itself when Obsidian's language is Chinese; it can also be picked in the settings. Thanks to @wocwang for the translation (#103).
+
 ### Changed
 
 - The dev kit is `obsidian-plugin-dev-kit` 0.7.0 (was 0.6.0), with the workflow pins moved by `opdk kit upgrade`. The release `main.js` is now wrapped at about 1000 characters per line (same code, about 0.1% larger), so this release's `main.js` differs from the last one in line breaks. `opdk build` now also loads `main.js` as a phone would and rejects a dynamic `import()` of a Node builtin; this plugin passes both.
