@@ -11,6 +11,8 @@ export.
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-14
+
 ### Added
 
 - **Simplified Chinese.** Dashy's interface is now translated into Simplified Chinese, all 382 messages, and turns on by itself when Obsidian's language is Chinese; it can also be picked in the settings. Thanks to @wocwang for the translation (#103).
@@ -1371,7 +1373,8 @@ agent can read.
 - No Dataview, no JavaScript in your notes, and not one hard-coded colour: the
   blocks take their palette from whatever theme you run.
 
-[Unreleased]: https://github.com/Dimagious/dashsidian/compare/2.3.0...HEAD
+[Unreleased]: https://github.com/Dimagious/dashsidian/compare/2.4.0...HEAD
+[2.4.0]: https://github.com/Dimagious/dashsidian/compare/2.3.0...2.4.0
 [2.3.0]: https://github.com/Dimagious/dashsidian/compare/2.2.0...2.3.0
 [1.6.0]: https://github.com/Dimagious/dashsidian/releases/tag/1.6.0
 [1.5.2]: https://github.com/Dimagious/dashsidian/releases/tag/1.5.2
