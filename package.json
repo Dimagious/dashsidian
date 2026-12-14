@@ -41,7 +41,7 @@
     "@playwright/test": "1.65.1",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
-    "electron": "44.11.6",
+    "electron": "44.11.1",
     "esbuild": "0.28.2",
     "eslint": "^10.17.0",
     "jsdom": "^31.3.0",
