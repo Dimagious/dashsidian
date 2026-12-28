@@ -33,6 +33,9 @@ export default [
       // The preset leaves this off in favour of obsidianmd/no-nodejs-modules,
       // which only warns. The plugin runs on phones: no `require` belongs in it.
       '@typescript-eslint/no-require-imports': 'error',
+      // Obsidian 1.16 deprecates `instanceOf` in favour of `instanceof`, which works across windows
+      // only from 1.16 on. minAppVersion is 1.13.0, so popout windows still need `instanceOf`.
+      '@typescript-eslint/no-deprecated': ['warn', { allow: ['instanceOf'] }],
     },
   },
 ];
